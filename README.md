@@ -12,6 +12,8 @@
 
 If you are new to Dapr and haven't done so already, it is recommended you go through the Dapr [Getting Started](https://docs.dapr.io/getting-started/install-dapr-cli/) instructions.
 
+While you run these samples, the free [Dapr Dev Dashboard](https://docs.dapr.io/developing-applications/local-development/dapr-dev-dashboard/) gives you a live view of the apps, workflows, actors, subscriptions, components, state, and logs on your machine. It is an optional local development tool and works with every sample in this repository.
+
 ### Quickstarts
 
 Pick a building block API (for example, PubSub, state management, etc) and rapidly try it out in your favorite language SDK (recommended), or via HTTP. Visit the [Dapr Docs Quickstarts Guide](https://docs.dapr.io/getting-started/quickstarts/) for a comprehensive walkthrough of each example.
@@ -32,6 +34,7 @@ Pick a building block API (for example, PubSub, state management, etc) and rapid
 | [Cryptography](./cryptography) | Perform cryptographic operations without exposing keys to your application |
 | [Resiliency](./resiliency) | Define and apply fault-tolerant policies (retries/back-offs, timeouts and circuit breakers) to your Dapr API requests |
 | [Jobs](./jobs) | Dapr Jobs enable you to manage and schedule tasks |
+| [Dapr MCP server](./dapr-mcp-server) | Give AI agents Dapr's building blocks as tools through the Dapr MCP server |
 
 The SDK quickstarts use the Dapr SDKs for [Python](https://github.com/dapr/python-sdk), [Go](https://github.com/dapr/go-sdk), [.NET](https://github.com/dapr/dotnet-sdk), [Java](https://github.com/dapr/java-sdk) and [JavaScript](https://github.com/dapr/js-sdk). To build AI agents on top of Dapr, see [Dapr Agents](https://github.com/dapr/dapr-agents).
 

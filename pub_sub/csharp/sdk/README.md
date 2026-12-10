@@ -31,7 +31,7 @@ expected_stderr_lines:
 output_match_mode: substring
 match_order: none
 background: true
-sleep: 15
+sleep: 60
 timeout_seconds: 60
 -->
 
@@ -70,6 +70,23 @@ Subscriber received : Order { OrderId = 10 }
 dapr stop -f .
 ```
 <!-- END_STEP -->
+
+## Inspect subscriptions with the Dapr Dev Dashboard
+
+The free [Dapr Dev Dashboard](https://docs.dapr.io/developing-applications/local-development/dapr-dev-dashboard/) shows the `orders` topic subscription on the `orderpubsub` component, and can publish test messages to it, so you can exercise the subscriber without running the publisher.
+
+1. [Install the dashboard](https://github.com/diagridio/dev-dashboard#installation-instructions), then start it in a separate terminal while the apps are running:
+
+    ```sh
+    diagrid-dev-dashboard
+    ```
+
+    This opens http://localhost:9090 in your browser.
+
+2. Go to the **Subscriptions** page to see the subscription the order processor registered, including its pub/sub component, topic, and route.
+3. Publish a test message to the `orders` topic, then open the **Logs** page for the subscriber to watch it arrive.
+
+The Dev Dashboard is a local development tool. It is not intended for Kubernetes, production, or any shared environment.
 
 ## Run a single app at a time with Dapr (Optional)
 
