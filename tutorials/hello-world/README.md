@@ -54,14 +54,18 @@ app.post('/neworder', async (req, res) => {
         value: data
     }];
 
+    // Preserve the incoming trace when calling Dapr's state API.
+    const headers = { "Content-Type": "application/json" };
+    if (req.headers.traceparent) {
+        headers.traceparent = req.headers.traceparent;
+    }
+
     try {
         const response = await fetch(stateUrl, {
             method: "POST",
             body: JSON.stringify(state),
-            headers: {
-                "Content-Type": "application/json"
-            }
-        })
+            headers
+        });
         if (!response.ok) {
             throw "Failed to persist state.";
         }
@@ -75,6 +79,8 @@ app.post('/neworder', async (req, res) => {
 ```
 
 Here the app is exposing an endpoint that will receive and handle `neworder` messages. It first logs the incoming message, and then persist the order ID to the Redis store by posting a state array to the `/state/<state-store-name>` endpoint.
+
+The handler forwards the incoming `traceparent` header to the state API so that service invocation and state persistence belong to the same distributed trace. When no header is present, it is omitted from the outgoing request. After you start the Python app in Step 6, open Zipkin at `http://localhost:9411` (started by `dapr init`) and find a trace for `nodeapp`: the state save shows up in the same trace as the call from `pythonapp`, not as a separate trace.
 
 Alternatively, you could have persisted the state by simply returning it with the response object:
 
@@ -463,3 +469,4 @@ Now that you've gotten Dapr running locally on your machine, consider these next
 - Run this hello world application in Kubernetes via the [Hello Kubernetes](../hello-kubernetes) quickstart.
 - Learn more about Dapr in the [Dapr Concepts](https://docs.dapr.io/concepts/) documentation.
 - Explore [Dapr concepts](https://docs.dapr.io/concepts/) such as building blocks and components in the Dapr documentation.
+
