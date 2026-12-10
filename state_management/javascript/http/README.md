@@ -53,6 +53,36 @@ sleep: 15
 ```
 
 
+## Debug the Node service in VS Code (Optional)
+
+From `state_management/javascript/http`, install the dependencies as shown above, then start the service with the Node inspector. The `--inspect-brk` flag pauses before `index.js` runs, giving you time to attach the debugger:
+
+```bash
+cd order-processor
+dapr run --app-id order-processor --resources-path ../../../resources/ -- node --inspect-brk=127.0.0.1:9229 index.js
+```
+
+Open this quickstart directory in VS Code and add the following configuration to a local `.vscode/launch.json` file:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "Attach to order-processor",
+      "address": "127.0.0.1",
+      "port": 9229,
+      "localRoot": "${workspaceFolder}/order-processor"
+    }
+  ]
+}
+```
+
+Select **Attach to order-processor** in **Run and Debug**, press **F5**, and set breakpoints in `order-processor/index.js`. Stop the debugger and the `dapr run` command when finished. If you started another copy of this quickstart, stop it first so the Dapr app ID and inspector port are available.
+
+
 ## Run a single app at a time with Dapr (Optional)
 
 An alternative to running all or multiple applications at once is to run single apps one-at-a-time using multiple `dapr run .. -- npm start` commands.  This next section covers how to do this.
