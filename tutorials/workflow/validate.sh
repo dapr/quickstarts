@@ -152,7 +152,7 @@ case "$LANG_" in
     done
     ;;
   go)
-    ( cd "$APP" && go build ./... ) > "$LOGDIR/build.log" 2>&1 || { show_logs; fail "go build failed"; }
+    ( cd "$APP" && go build -o /dev/null ./... ) > "$LOGDIR/build.log" 2>&1 || { show_logs; fail "go build failed"; }
     ;;
   javascript)
     for p in $(find "$APP" -maxdepth 2 -name package.json -not -path '*/node_modules/*' | sort); do
