@@ -32,7 +32,7 @@ def external_events_workflow(ctx: wf.DaprWorkflowContext, order: Order):
 
         if winner == timeout_task:
             notification_message = f"Approval request for order {order.id} timed out."
-            yield ctx.call_activity(send_notification, input=order)
+            yield ctx.call_activity(send_notification, input=notification_message)
             return notification_message
 
         approval_status = ApprovalStatus.from_dict(approval_status_task.get_result())
