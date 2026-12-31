@@ -44,10 +44,10 @@ def update_inventory(order_item: OrderItem) -> UpdateInventoryResult:
     product_inventory_item = get_inventory_item(order_item.product_id)
 
     if product_inventory_item is None:
-        return UpdateInventoryResult(is_success=False, message=f"Product not in inventory: {order_item.ProductName}")
+        return UpdateInventoryResult(is_success=False, message=f"Product not in inventory: {order_item.product_name}")
 
     if product_inventory_item.quantity < order_item.quantity:
-        return UpdateInventoryResult(is_success=False, message=f"Inventory not sufficient for: {order_item.ProductName}")
+        return UpdateInventoryResult(is_success=False, message=f"Inventory not sufficient for: {order_item.product_name}")
 
     updated_inventory = ProductInventory(
         product_id=product_inventory_item.product_id,
