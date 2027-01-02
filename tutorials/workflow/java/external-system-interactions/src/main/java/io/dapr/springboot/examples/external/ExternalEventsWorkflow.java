@@ -43,6 +43,7 @@ public class ExternalEventsWorkflow implements Workflow {
           var notification = "Approval request for order " + order.id() + " timed out.";
           ctx.callActivity(SendNotificationActivity.class.getName(), notification).await();
           ctx.complete(notification);
+          return;
         }
 
       }

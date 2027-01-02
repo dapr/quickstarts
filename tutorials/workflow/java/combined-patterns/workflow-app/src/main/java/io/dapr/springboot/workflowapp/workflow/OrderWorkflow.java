@@ -72,6 +72,7 @@ public class OrderWorkflow implements Workflow {
         // Timeout occurred, the shipment-registered-event was not received.
         var message = "ShipmentRegistrationStatus for " + order.id() + " timed out.";
         ctx.complete(new OrderStatus(false, message));
+        return;
       }
 
       if (!shipmentRegistrationStatus.isSuccess())
@@ -80,6 +81,7 @@ public class OrderWorkflow implements Workflow {
         ctx.callActivity(ReimburseCustomerActivity.class.getName(), order, ReimburseCustomerResult.class).await();
         var message = "ShipmentRegistrationStatus for {order.Id} failed. Customer is reimbursed.";
         ctx.complete(new OrderStatus(false, message));
+        return;
       }
 
       ctx.complete(new OrderStatus(true, "Order " + order.id() + " processed successfully."));
